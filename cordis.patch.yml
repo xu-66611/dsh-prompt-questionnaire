@@ -1,0 +1,6 @@
+- insert:
+    - id: prompt-questionnaire
+      name: '@local/prompt-questionnaire'
+      config:
+        maxQuestions: 6
+        order: 10600

@@ -1,0 +1,57 @@
+{
+  "name": "@local/prompt-questionnaire",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A DeepSeek Harness plugin for people who don't write prompts: say what you want, answer one simple questionnaire, and the AI starts making.",
+  "license": "MIT",
+  "homepage": "https://github.com/xu-66611/dsh-prompt-questionnaire#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xu-66611/dsh-prompt-questionnaire.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xu-66611/dsh-prompt-questionnaire/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "prompt-questionnaire",
+    "prompt-engineering",
+    "beginner-friendly"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

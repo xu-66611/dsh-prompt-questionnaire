@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Prompt questionnaire",
+    "description": "Built for people who don't write prompts: turn on “Prompt questionnaire”, say what you want in everyday words, and the AI first asks one friendly multiple-choice questionnaire to understand your needs. Submit your answers and it starts making right away. The switch is per-session; /qnaire on|off|status is also available. This is system-prompt guidance, not a hard gate, so the model can still deviate."
+  }
+}
