@@ -15,7 +15,7 @@ test('package manifest matches the files on disk', () => {
   assert.equal(pkg.dsh.client.immediately, true)
   assert.ok(pkg.dsh.client.inject.includes('@deepseek-ai/dsh-client-ui-conversation'))
   assert.ok(pkg.dsh.client.inject.includes('@deepseek-ai/dsh-client-locale'))
-  assert.equal(pkg.engines.dsh, '^0.3.0-rc.5')
+  assert.equal(pkg.engines.dsh, '^0.4.0-rc.1')
 
   for (const [key, target] of Object.entries(pkg.exports)) {
     if (key.includes('*')) continue

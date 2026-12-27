@@ -1,6 +1,6 @@
 {
   "name": "@local/prompt-questionnaire",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "A DeepSeek Harness plugin for people who don't write prompts: say what you want, answer one simple questionnaire, and the AI starts making.",
@@ -41,7 +41,7 @@
     "test": "node --test"
   },
   "engines": {
-    "dsh": "^0.3.0-rc.5"
+    "dsh": "^0.4.0-rc.1"
   },
   "dsh": {
     "bundle": {

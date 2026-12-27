@@ -37,7 +37,7 @@ AI 会先发来一整套问卷，像这样问：
 
 ### 1. 安装插件
 
-需要 DeepSeek Harness `0.3.0-rc.5`（本插件在该版本验证；引擎范围 `^0.3.0-rc.5`）。
+需要 DeepSeek Harness `0.4.0-rc.1`（本插件在该版本验证；引擎范围 `^0.4.0-rc.1`）。
 
 1. 点本页面右上角的 **Code → Download ZIP** 下载并解压。熟悉 Git 的话，也可以运行：
    ```powershell
@@ -118,7 +118,7 @@ AI 会先发来一套问卷，通常包含：
 
 ## 使用前需要知道
 
-- 这是面向 DeepSeek Harness `0.3.0-rc.5` 构建和验证的插件；其他 DSH 版本未经验证。
+- 这是面向 DeepSeek Harness `0.4.0-rc.1` 适配和验证的插件；其他 DSH 版本未经验证。
 - 问卷卡片、翻页器、草稿恢复和答案回传复用的是 DSH 自带的 `ask_user_question` 组件，本插件不自带界面表单，也不额外调用模型来生成问题；问题由当前模型根据你的话现场设计。
 - AI 可能会问偏题或漏问；它仍是提示词指导，不能保证每一次都严格按规则来。
 
@@ -189,6 +189,17 @@ npm test            # 等价于 node --test（Node 22+；本机 Node 24）
 测试用零依赖的最小 Cordis 替身实现真实命令生命周期（先写 `command/run` 再调用处理器），覆盖：参数解析与边界、状态折叠与忽略当前命令、配置归一化、默认规则内容、按会话隔离、子代理跳过、自定义规则替换、路由校验、空白草稿在 `agent/created` 后落盘、连续切换回退、卸载清理。
 
 ### 验证记录
+
+**2026-12-27 · DSH 0.4.0-rc.1 适配验证**
+
+DSH 升级到 `0.4.0-rc.1` 后，插件因 `engines.dsh` 仍为 `^0.3.0-rc.5` 被宿主跳过。本次将插件版本升到 1.0.1、兼容范围改为 `^0.4.0-rc.1`，没有改动运行时代码。对照了安装内置升级指南的 `v0.4.0-alpha.1` 至 `v0.4.0-alpha.3`，并核对了运行中的 Host 服务契约，确认插件使用的 `agents.get`、`agent/created`、`systemPrompt.section`、`commands.register/execute`、`webServer.register` 以及 Client 的 `slots`、`locale` 注册方式仍然存在。实测结果：
+
+- **安装与注册**：`plugin_manager` 的 `list_bundles` 显示 `@local/prompt-questionnaire` 1.0.1 已启用、无 `incompatible-version` 错误；`list_plugins` 中 `include:prompt-questionnaire` 为 `enabled: true`、`fiberPhase: "active"`。
+- **Client 注册与界面开关**：`cordis_inspect` 的 `Slots.listSubTree` 显示 `conversation.input.left` 的 `prompt-questionnaire`（order 20）与 `conversation.composer.dock` 的 `prompt-questionnaire-notice`（order 4）均为 active。桌面窗口输入框工具行的「提示词问卷」按钮正常显示，初始为「关」；点击后变为「开」并出现开启提示条，下一轮模型请求确实注入了 `prompt-questionnaire:policy` 规则；再次点击回到「关」，提示条的「关闭」按钮消失。测试会话最终恢复为关闭。
+- **自动测试**：`node --test` 17 项全部通过（清单已改为断言 `engines.dsh === "^0.4.0-rc.1"`）。
+- **未重复验证**：本次没有在 0.4.0-rc.1 上重跑完整真实模型问卷卡片流程；该流程的完整记录来自 0.3.0-rc.5（见下）。
+
+**2026-12-26 · DSH 0.3.0-rc.5（历史记录）**
 
 2026-12-26，在运行中的 DSH `0.3.0-rc.5`（`desktop` profile，Windows 桌面版）上验证：
 
